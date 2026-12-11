@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { withPlatform } from "./platform.mjs";
 
 const port = Number(process.env.PORT ?? 4173);
 const serviceName = "eco-government-workflow-engine";
@@ -105,7 +106,7 @@ export function createApp({ dataDirectory = path.resolve(process.env.ECO_DATA_DI
     return pending;
   }
 
-  return createServer(async (request, response) => {
+  const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url, "http://localhost");
       if (request.method === "GET" && url.pathname === "/health") {
@@ -216,6 +217,7 @@ export function createApp({ dataDirectory = path.resolve(process.env.ECO_DATA_DI
       send(response, 400, { error: error instanceof Error ? error.message : "invalid request" });
     }
   });
+  return withPlatform(server, serviceName);
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file:${path.resolve(process.argv[1])}`).href) {
