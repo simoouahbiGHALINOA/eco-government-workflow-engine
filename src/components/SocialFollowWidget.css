@@ -1,0 +1,91 @@
+.social-follow-widget {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: none;
+  margin: 0.25rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--bg-card);
+  color: var(--text);
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+.social-follow-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
+.social-follow-heading h3 { margin: 0; font-size: 1rem; }
+.social-follow-heading p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.82rem; }
+.social-follow-heading .social-follow-identity { font-size: 0.75rem; }
+.social-follow-owner { display: flex; align-items: center; gap: 0.65rem; margin-top: 0.8rem; }
+.social-follow-owner > img { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; background: var(--bg-raised); }
+.social-follow-owner > div { display: flex; min-width: 0; align-items: center; gap: 0.35rem; }
+.social-follow-owner > div > a { min-width: 0; flex: 0 1 auto; overflow: hidden; color: var(--text); font-size: 0.85rem; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.social-follow-owner > div > a:hover { text-decoration: underline; }
+.social-follow-owner .social-follow-badges { max-width: 62%; flex: 0 1 auto; flex-wrap: nowrap; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.social-follow-owner .social-follow-badges::-webkit-scrollbar, .social-follow-person .social-follow-badges::-webkit-scrollbar { display: none; }
+.social-follow-owner .social-follow-badge, .social-follow-person .social-follow-badge { padding: 0.1rem 0.25rem; font-size: 0.56rem; }
+.social-follow-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-top: 0.25rem; }
+.social-follow-badge { display: inline-flex; min-height: 1.15rem; align-items: center; gap: 0.2rem; padding: 0.12rem 0.35rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 0.62rem; font-weight: 650; line-height: 1; text-decoration: none; white-space: nowrap; }
+.social-follow-badge svg { width: 0.7rem; height: 0.7rem; flex: 0 0 0.7rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.social-follow-badge[data-state="verified"], .social-follow-badge[data-state="confirmed"] { border-color: var(--accent); color: var(--accent); }
+.social-follow-badge[data-state="member"] { border-color: #b7791f; color: #b7791f; }
+.social-follow-badge[data-state="starred"] { border-color: #f4c95d; color: #ffd76b; background: rgba(244, 201, 93, 0.1); box-shadow: 0 0 0.3rem rgba(244, 201, 93, 0.45); animation: github-star-glow 2s ease-in-out infinite; }
+.social-follow-badge[data-state="starred"] svg { fill: currentColor; filter: drop-shadow(0 0 0.2rem rgba(255, 215, 107, 0.9)); }
+.social-follow-badge[data-state="not-member"], .social-follow-badge[data-state="not-found"], .social-follow-badge[data-state="not-starred"], .social-follow-badge[data-state="unknown"] { color: var(--muted); }
+@keyframes github-star-glow { 0%, 100% { box-shadow: 0 0 0.3rem rgba(244, 201, 93, 0.4); } 50% { box-shadow: 0 0 0.75rem rgba(244, 201, 93, 0.85); } }
+@media (prefers-reduced-motion: reduce) { .social-follow-badge[data-state="starred"] { animation: none; } }
+.social-follow-badge-status, .social-follow-badge-error { margin: 0.35rem 0 0; font-size: 0.72rem; }
+.social-follow-badge-status { color: var(--muted); }
+.social-follow-badge-error { color: #ff9a9a; }
+.social-follow-counts { display: flex; flex-wrap: wrap; gap: 0.8rem; color: var(--muted); font-size: 0.78rem; }
+.social-follow-counts strong { color: var(--text); }
+.social-follow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.8rem; }
+.social-follow-controls > p, .social-follow-self, .social-follow-refreshing { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.social-follow-pending-note { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+.social-follow-incoming-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-top: 0.8rem; padding: 0.75rem; border: 1px solid var(--accent); border-radius: 0.7rem; background: var(--bg-raised); color: var(--text); font-size: 0.8rem; }
+.social-follow-incoming-alert > div { display: grid; gap: 0.2rem; }
+.social-follow-incoming-alert strong { color: var(--accent); }
+.social-follow-incoming-alert span { color: var(--muted); }
+.social-follow-incoming-alert a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.social-follow-incoming-alert a:hover { text-decoration: underline; }
+.social-follow-widget .primary-button, .social-follow-widget .secondary-button { cursor: pointer; }
+.social-follow-widget button:disabled { cursor: wait; opacity: 0.7; }
+.social-follow-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+.social-follow-list { min-width: 0; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.social-follow-list h4 { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; font-size: 0.83rem; }
+.social-follow-list h4 span { color: var(--muted); font-size: 0.75rem; font-weight: 500; }
+.social-follow-list ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.social-follow-list li { min-width: 0; }
+.social-follow-list li a { display: flex; min-width: 0; align-items: center; gap: 0.5rem; color: var(--text); font-size: 0.8rem; text-decoration: none; }
+.social-follow-list li a:hover span { text-decoration: underline; }
+.social-follow-list li img { flex: 0 0 1.8rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; object-fit: cover; background: var(--bg-raised); }
+.social-follow-list li a span { min-width: 0; flex: 1; overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.social-follow-person { display: flex; width: 100%; min-width: 0; align-items: center; gap: 0.35rem; }
+.social-follow-person > a { min-width: 0; flex: 1 1 0; overflow: hidden; }
+.social-follow-person .social-follow-badges { max-width: 62%; flex: 0 1 auto; flex-wrap: nowrap; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.social-follow-empty { margin: 0; color: var(--muted); font-size: 0.78rem; }
+.social-follow-requests { grid-column: 1 / -1; }
+.social-follow-request-help { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.75rem; line-height: 1.45; }
+.social-follow-list .social-follow-request { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
+.social-follow-request-person { flex: 1 1 12rem; min-width: 0; }
+.social-follow-request-person .social-follow-badges { margin-left: 2.3rem; }
+.social-follow-request-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.social-follow-request-actions .primary-button, .social-follow-request-actions .secondary-button { min-height: 2.2rem; padding: 0.4rem 0.65rem; font-size: 0.75rem; }
+.social-follow-error { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 0.7rem; color: #ff9a9a; font-size: 0.82rem; }
+.social-follow-error .secondary-button { min-height: 2.2rem; padding: 0.4rem 0.65rem; font-size: 0.75rem; }
+.social-follow-notice { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.social-follow-discover { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.social-follow-discover summary { cursor: pointer; font-size: 0.83rem; font-weight: 650; }
+.social-follow-discover > p { margin: 0.5rem 0; color: var(--muted); font-size: 0.78rem; }
+.social-follow-discover ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.45rem; margin: 0.55rem 0 0; padding: 0; list-style: none; }
+.social-follow-discover li { min-width: 0; padding: 0.45rem; border: 1px solid var(--border); border-radius: 0.55rem; }
+.social-follow-discover li a { display: flex; min-width: 0; align-items: center; gap: 0.45rem; color: var(--text); font-size: 0.78rem; text-decoration: none; }
+.social-follow-discover li:hover { border-color: var(--accent); }
+.social-follow-discover li img { flex: 0 0 1.8rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; object-fit: cover; background: var(--bg-raised); }
+.social-follow-discover li a span { min-width: 0; overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.social-follow-discover li .social-follow-badges { margin-left: 0.15rem; }
+@media (max-width: 540px) {
+  .social-follow-widget { padding: 0.8rem; }
+  .social-follow-details { grid-template-columns: minmax(0, 1fr); }
+  .social-follow-requests { grid-column: auto; }
+  .social-follow-counts { gap: 0.5rem; }
+}

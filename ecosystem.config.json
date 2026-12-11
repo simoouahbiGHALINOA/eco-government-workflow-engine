@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "ecosystem": "ECO-SYS",
+  "owner": "simoouahbiGHALINOA",
+  "repository": "eco-government-workflow-engine",
+  "repositoryUrl": "https://github.com/simoouahbiGHALINOA/eco-government-workflow-engine",
+  "layoutSource": "https://github.com/simoouahbiGHALINOA/simoouahbiGHALINOA.github.io",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/simoouahbiGHALINOA/eco-government-workflow-engine/blob/main/LICENSE.md",
+  "encryption": {
+    "algorithm": "AES-256-GCM",
+    "secretName": "ECO_ENCRYPTION_KEY",
+    "sealedFile": "ecosystem.sealed.json"
+  }
+}

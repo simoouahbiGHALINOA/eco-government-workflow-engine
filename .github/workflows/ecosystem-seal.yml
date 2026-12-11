@@ -1,0 +1,42 @@
+name: ECO-SYS integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  seal:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      ECO_ENCRYPTION_KEY: ${{ secrets.ECO_ENCRYPTION_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ecosystem:seal
+      - run: npm run ecosystem:verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-sealed
+          path: ecosystem.sealed.json
+          if-no-files-found: error

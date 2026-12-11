@@ -1,0 +1,71 @@
+.protected-users-page {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  color: var(--text);
+}
+
+.protected-users-back {
+  position: absolute;
+  top: clamp(1rem, 3vw, 2rem);
+  left: clamp(1rem, 3vw, 2rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.protected-users-back:hover { color: var(--text); }
+
+.protected-users-card {
+  width: min(100%, 34rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--bg-card);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+.protected-users-heading { text-align: center; }
+.protected-users-icon { display: inline-grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid var(--border); border-radius: 1rem; color: var(--accent); background: var(--accent-soft); }
+.protected-users-heading .eyebrow { margin: 1rem 0 0.35rem; }
+.protected-users-heading h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: -0.04em; }
+.protected-users-heading > p:last-child { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.protected-users-actions { display: grid; justify-items: center; gap: 1rem; margin-top: 1.75rem; }
+.protected-users-actions > p, .protected-users-storage-note { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.6; text-align: center; }
+.protected-users-alert { margin: 1.25rem 0 0; color: #ffb4b4; font-size: 0.86rem; text-align: center; }
+.protected-users-status { margin: 1.5rem 0 0; color: var(--muted); text-align: center; }
+.protected-user-profile { display: grid; justify-items: center; gap: 1rem; margin-top: 1.75rem; }
+.protected-user-avatar { width: 4.5rem; height: 4.5rem; border: 2px solid var(--border); border-radius: 50%; }
+.protected-user-name { text-align: center; }
+.protected-user-name h2 { margin: 0; font-size: 1.25rem; }
+.protected-user-name a { color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+.protected-user-name a:hover { color: var(--text); }
+.protected-user-profile dl { display: grid; width: 100%; gap: 0.65rem; margin: 0.25rem 0; }
+.protected-user-profile dl div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+.protected-user-profile dt { color: var(--muted); font-size: 0.8rem; }
+.protected-user-profile dd { margin: 0; font-size: 0.82rem; text-align: right; overflow-wrap: anywhere; }
+.protected-user-profile .secondary-button { cursor: pointer; }
+.protected-user-profile .secondary-button:disabled { cursor: wait; opacity: 0.7; }
+.protected-users-storage-note code { color: var(--text); }
+
+@media (max-width: 480px) {
+  .protected-users-back { top: 0.75rem; left: 0.75rem; }
+  .protected-user-profile dl div { flex-direction: column; gap: 0.2rem; }
+  .protected-user-profile dd { text-align: left; }
+}
+
+.protected-users-card--network { width: min(100%, 70rem); }
+.protected-user-follow-section { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.protected-user-follow-section h2 { margin: 0; font-size: 1.2rem; text-align: center; }
+.protected-user-follow-section > p { margin: 0.55rem 0 1rem; color: var(--muted); font-size: 0.84rem; line-height: 1.55; text-align: center; }
+.protected-user-follow-section .social-follow-widget { width: 100%; max-width: 100%; }
