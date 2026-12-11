@@ -1,4 +1,16 @@
 node_modules/
 dist/
-*.log
-.data/
+*.local
+*.tsbuildinfo
+.wrangler/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+public/assets/Enregistrement 2026-11-06 214350.mp4
+public/github-contributions.json
+**/target/
+**/__pycache__/
+*.py[cod]
+starters/sql/eco.db

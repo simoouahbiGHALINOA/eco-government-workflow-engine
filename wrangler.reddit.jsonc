@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eco-reddit-automation",
+  "main": "api/reddit-automation-worker.mjs",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REDDIT_STORE",
+        "class_name": "RedditAutomationStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RedditAutomationStore"]
+    }
+  ],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "vars": {
+    "FRONTEND_URL": "https://simoouahbighalinoa.github.io",
+    "REDDIT_OWNER_USERNAME": "simoouahbiGHALINOA",
+    "ALLOWED_ORIGINS": "https://simoouahbighalinoa.github.io,https://0661619230.com,https://www.0661619230.com,http://localhost:5173,http://127.0.0.1:5173"
+  }
+}
