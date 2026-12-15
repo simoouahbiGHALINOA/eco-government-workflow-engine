@@ -33,9 +33,8 @@ cookies. The API stores only a hash of the random session token and does not
 store a GitHub access token. Browser privacy settings may block cross-site API
 cookies.
 
-The application also uses `eco:theme` in local storage, `eco:session:*` in
-session storage, and IndexedDB for the visitor's private music library. Those
-are browser storage entries, not cookies.
+The application also uses `eco:theme` in local storage and `eco:session:*` in
+session storage. Those are browser storage entries, not cookies.
 
 ## Cookie scope and safety
 

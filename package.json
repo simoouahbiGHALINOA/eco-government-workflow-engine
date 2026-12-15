@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "predev": "npm run generate:language-metrics && npm run generate:github-contributions",
+    "predev": "npm run generate:language-metrics",
     "prebuild": "npm run generate:language-metrics",
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -18,7 +18,6 @@
     "reddit:deploy": "npx --yes --package=wrangler@4.168.0 --package=@napi-rs/keyring@1.3.0 wrangler deploy --config wrangler.reddit.jsonc",
     "test:reddit-worker": "node --test api/reddit-automation-worker.test.mjs",
     "generate:language-metrics": "node scripts/generate-language-metrics.mjs",
-    "generate:github-contributions": "node scripts/update-github-contribution-feed.mjs",
     "ecosystem:seal": "node scripts/ecosystem-seal.mjs",
     "ecosystem:verify": "node scripts/ecosystem-verify.mjs"
   },
