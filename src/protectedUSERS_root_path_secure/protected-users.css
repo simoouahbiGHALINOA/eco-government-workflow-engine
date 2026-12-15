@@ -65,7 +65,3 @@
 }
 
 .protected-users-card--network { width: min(100%, 70rem); }
-.protected-user-follow-section { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-.protected-user-follow-section h2 { margin: 0; font-size: 1.2rem; text-align: center; }
-.protected-user-follow-section > p { margin: 0.55rem 0 1rem; color: var(--muted); font-size: 0.84rem; line-height: 1.55; text-align: center; }
-.protected-user-follow-section .social-follow-widget { width: 100%; max-width: 100%; }

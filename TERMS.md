@@ -10,7 +10,7 @@ agree to these terms.
 
 The site's source code is provided under the license in
 [`LICENSE.md`](./LICENSE.md).
-That license applies to the code, not automatically to music, artwork, or other
+That license applies to the code, not automatically to artwork or other
 third-party material. External websites and services have their own terms.
 
 ## Cookies and browser storage
@@ -22,30 +22,6 @@ host; the `eco-theme` cookie uses `Path=/` and can be used on both paths.
 Authentication cookies stay host-only on the API and are not copied to the
 Pages host. See the [cookie and browser storage policy](./COOKIE_POLICY.md) for
 cookie names, purposes, and attributes. Do not share cookie values.
-
-## Music
-
-The public playlist is configured in the repository and may be heard by all
-visitors. Add only audio that you own or have permission to publish and make
-available.
-
-Music files selected by a visitor and audio URLs they save are kept in that
-visitor's browser on that device. The site does not upload that private library
-or provide cross-device synchronization. URLs are fetched by the visitor's
-browser from their audio host when played. Visitors are responsible for the
-rights and terms that apply to their files and URLs.
-
-Playback position is saved locally when supported. Browsers may block autoplay,
-so after a reload the visitor may need to press Play to resume.
-
-## GitHub profile click counter
-
-The Follow buttons open the maintainer's GitHub profile. Visitors must choose
-to follow on GitHub themselves; this site cannot follow on their behalf. When the counter is configured, button clicks update one aggregate total through
-the project's API and selected Prisma database. The site does not submit GitHub
-usernames or account identifiers, and the total is a count of link clicks, not
-confirmed followers. The API host and database provider may process technical
-request metadata under their own policies.
 
 ## Availability and responsibility
 

@@ -1,9 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
-import SocialFollowWidget from './components/SocialFollowWidget';
 import { ECO_STORAGE_KEYS, readEcoCookie, setEcoCookie, writeSessionPreference } from './clientStorage';
 import {
   ArrowUpRight,
-  AudioLines,
   ChevronRight,
   CircleHelp,
   Clock3,
@@ -11,9 +9,6 @@ import {
   Github,
   House,
   Info,
-  Instagram,
-  ListMusic,
-  MessageCircle,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
@@ -24,15 +19,11 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import MusicPlayer from './components/MusicPlayer';
-import GitHubFollowButton from './components/GitHubFollowButton';
 import { EcoPreferencesPanel } from '@eco/browser-preferences/react';
-import ContributionWeekEmbed from './components/ContributionWeekEmbed';
 import PwaInstallButton from './components/PwaInstallButton';
 import LanguageShowcase from './components/LanguageShowcase';
 import TimelineVideo from './components/TimelineVideo';
 import TimelinePage from './TimelinePage';
-import MusicPage from './MusicPage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
 import RedditAutomationPage from './RedditAutomationPage';
 
@@ -102,13 +93,10 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <a href="/timeline.html" className="sidebar-link"><Clock3 size={18} /><span>Work timeline</span></a>
             <a href="https://0661619230.com/project-history" className="sidebar-link"><Clock3 size={18} /><span>Project history</span></a>
             <a href="/#languages" className="sidebar-link"><Code2 size={18} /><span>Languages &amp; starters</span></a>
-            <a href="/#listen" className="sidebar-link"><ListMusic size={18} /><span>Music library</span></a>
             <div className="sidebar-divider" />
             <a href={SOURCE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><ArrowUpRight size={18} /><span>ECOS-SYS source</span></a>
             <a href={PROFILE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub profile</span></a>
             <a href={PROTECTED_USERS_URL} className="sidebar-link"><UserPlus size={18} /><span>Protected users</span></a>
-            <a href="https://simoouahbi.github.io/instagram-automation.html" className="sidebar-link" target="_blank" rel="noreferrer"><Instagram size={18} /><span>Instagram Agent</span></a>
-            <a href="/reddit-automation.html" className="sidebar-link"><MessageCircle size={18} /><span>Reddit Agent</span></a>
           </nav>
           <p className="sidebar-footnote">A small public starting point for the @eco ecosystem.</p>
         </div>
@@ -148,11 +136,6 @@ function EcoRightSidebar({
             <PwaInstallButton />
           </section>
           <section className="settings-section">
-            <h3>Your music</h3>
-            <a className="setting-action" href="/#listen"><AudioLines size={17} /><span>Open your music library</span><ChevronRight size={15} /></a>
-            <p className="settings-note">Private tracks and saved links stay in this browser on this device. They are never uploaded by this site.</p>
-          </section>
-          <section className="settings-section">
             <h3>Project information</h3>
             <a className="setting-action" href="https://github.com/simoouahbiGHALINOA/eco-government-workflow-engine/blob/main/SECURITY.md" target="_blank" rel="noreferrer"><ShieldCheck size={17} /><span>Security policy</span><ArrowUpRight size={14} /></a>
             <a className="setting-action" href="https://github.com/simoouahbiGHALINOA/eco-government-workflow-engine/blob/main/TERMS.md" target="_blank" rel="noreferrer"><CircleHelp size={17} /><span>Terms</span><ArrowUpRight size={14} /></a>
@@ -172,29 +155,22 @@ function HomePage() {
         <div className="hero-content">
           <p className="eyebrow">CREATOR &amp; MAINTAINER OF ECOS-SYS</p>
           <h1><span>eco-government-workflow-engine</span> <span className="gradient-text">ECO-SYS PROJECT</span></h1>
-          <p className="hero-subtitle">A personal home for my work, my ecosystem, and the music I enjoy. Built with @eco and connected to the open source project.</p>
+          <p className="hero-subtitle">A simple starting point for the ECO ecosystem, ready to adapt to new projects and ideas.</p>
           <div className="hero-actions standardized-actions">
             <a className="primary-button logo-button hero-cta" href="https://0661619230.com"><ThemeModeIcon /> 0661619230.com <ArrowUpRight size={16} /></a>
             <a className="secondary-button hero-cta" href={PROFILE_URL} target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
-            <a className="secondary-button hero-cta" href="/music.html"><AudioLines size={16} /> Music <ArrowUpRight size={15} /></a>
           </div>
-           <SocialFollowWidget />
           <p className="hero-caption">One ecosystem · built in public · powered by curiosity</p>
         </div>
       </section>
-      <ContributionWeekEmbed
-        site="simoouahbighalinoa"
-        repository="simoouahbiGHALINOA/eco-government-workflow-engine"
-        branch="main"
-      />
 
       <section className="content-section intro-section" id="ecosystem">
         <div className="section-heading"><span className="eyebrow">THE PROJECT</span><h2>One ecosystem, many ideas.</h2><p>ECOS-SYS brings together connected applications, developer tools, and AI experiments. This Pages site is its lightweight public front door.</p></div>
         <div className="feature-grid">
           <article className="feature-card"><span className="feature-icon">◈</span><h3>Connected tools</h3><p>Explore the wider ecosystem and its source code on GitHub.</p></article>
           <article className="feature-card"><span className="feature-icon">✳</span><h3>Made to evolve</h3><p>A simple starter layout ready for new @eco pages and ideas.</p></article>
-          <article className="feature-card"><span className="feature-icon">♫</span><h3>Your listening space</h3><p>Bring your own audio, keep a playlist privately on your device, and resume where you left off.</p></article>
+          <article className="feature-card"><span className="feature-icon">✦</span><h3>Ready to customize</h3><p>Build on the included components, starter examples, and reusable project structure.</p></article>
         </div>
       </section>
 
@@ -206,18 +182,8 @@ function HomePage() {
 
       <LanguageShowcase />
 
-      <section className="content-section listen-section" aria-labelledby="listen-heading">
-        <div className="listen-card">
-          <span className="eyebrow">MUSIC, YOUR WAY</span>
-          <h2 id="listen-heading">Press play. Make yourself at home.</h2>
-          <p>Add audio files from your device or save audio links in your private browser library. You can also add public tracks to the shared playlist in <code>src/music/playlist.ts</code>.</p>
-          <a className="primary-button" href="#listen">Open music player <AudioLines size={16} /></a>
-          <p className="privacy-caption">Your private library stays on this device. Playback resumes after you press Play again.</p>
-        </div>
-      </section>
-
       <section className="content-section source-section">
-        <div><span className="eyebrow">KEEP IN TOUCH</span><h2>Follow the work.</h2><p>Visit the GitHub profile to follow new work, open a discussion, or get in touch.</p></div>
+        <div><span className="eyebrow">PROJECT LINKS</span><h2>Explore the work.</h2><p>Browse the source repository and related ECO projects.</p></div>
         <div className="hero-actions">
           <a className="secondary-button" href={REPOSITORIES_URL} target="_blank" rel="noreferrer"><Github size={17} /> View repositories <ArrowUpRight size={15} /></a>
           <a className="secondary-button logo-button" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer"><ThemeModeIcon /> View ECO Projects <ArrowUpRight size={15} /></a>
@@ -235,7 +201,7 @@ function AboutPage() {
         <h1>Building <span className="gradient-text">ECO</span>, one idea at a time.</h1>
         <p>eco-government-workflow-engine is an independently completed ECO-SYS project, connected to the ecosystem with licensed and encrypted configuration.</p>
         <div className="hero-actions">
-          <GitHubFollowButton />
+          <a className="secondary-button" href={PROFILE_URL} target="_blank" rel="noreferrer">GitHub profile</a>
           <a className="secondary-button" href={SOURCE_URL} target="_blank" rel="noreferrer">Explore ECOS-SYS <ArrowUpRight size={15} /></a>
         </div>
       </section>
@@ -264,7 +230,6 @@ function EcoFooter() {
   return (
     <footer className="eco-footer">
       <span className="footer-license">© @eco 2026 · Built with simoouahbiGHALINOA</span>
-      <MusicPlayer />
       <a className="footer-github-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View all GitHub repositories">
         <Github size={19} />
       </a>
@@ -293,12 +258,11 @@ export default function App() {
   });
   const isAbout = pathname.endsWith('/about.html');
   const isTimeline = pathname.endsWith('/timeline.html');
-  const isMusic = pathname.endsWith('/music.html');
   const isProtectedUsers = pathname.startsWith('/protectedUSERS_root_path_secure');
   const isRedditAutomation = pathname.endsWith('/reddit-automation.html');
 
   useEffect(() => {
-    const appPaths = new Set(['/', '/index.html', '/about.html', '/timeline.html', '/music.html', '/reddit-automation.html', PROTECTED_USERS_URL]);
+    const appPaths = new Set(['/', '/index.html', '/about.html', '/timeline.html', '/reddit-automation.html', PROTECTED_USERS_URL]);
     const handleNavigation = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -343,9 +307,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.title = isMusic
-      ? 'Music Library'
-      : isProtectedUsers
+    document.title = isProtectedUsers
       ? 'Protected Users | ECO'
       : isRedditAutomation
         ? 'Reddit Agent Scheduler | ECO'
@@ -361,7 +323,7 @@ export default function App() {
     } catch {
       // The selected theme remains active for this page even if storage is disabled.
     }
-  }, [isAbout, isMusic, isProtectedUsers, isRedditAutomation, isTimeline, theme]);
+  }, [isAbout, isProtectedUsers, isRedditAutomation, isTimeline, theme]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -404,7 +366,7 @@ export default function App() {
         />
         <div className="main-container">
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
-          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
+          {isProtectedUsers ? <ProtectedUsersPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
           <EcoRightSidebar
             open={rightOpen}
             onClose={() => closeSidebar('right')}
