@@ -65,7 +65,7 @@ function EcoHeader({
         </nav>
       </div>
       <div className="header-side header-side-right">
-        <a className="header-link github-link repositories-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View repositories for simoouahbiGHALINOA"><Github size={16} /><span className="repository-label">Git repo</span></a>
+        <a className="header-link github-link repositories-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label="View repositories for simoouahbiGHALINOA"><Github size={16} /><span className="repository-label">GitHub REPO</span></a>
         <a className="header-link github-link ecosystem-source-link" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem repository"><ThemeModeIcon className="header-logo-icon" /><span className="ecosystem-label">ECO repo</span></a>
         <a className="icon-button toggle-button" href={PROTECTED_USERS_URL} aria-label="Sign in with GitHub" title="Sign in with GitHub"><UserPlus size={19} /></a>
         <button className="icon-button toggle-button right-toggle" type="button" onClick={onToggleRight} aria-label="Toggle right sidebar" aria-expanded={rightOpen} title="Toggle right sidebar (Ctrl+M)">
@@ -88,7 +88,6 @@ function EcoLeftSidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <a href="/about.html" className="sidebar-link"><Info size={18} /><span>About</span></a>
             <a href="/timeline.html" className="sidebar-link"><Clock3 size={18} /><span>Work timeline</span></a>
             <div className="sidebar-divider" />
-            <a href={SOURCE_URL} className="sidebar-link" target="_blank" rel="noreferrer"><Github size={18} /><span>GitHub REPO</span></a>
             <a href={PROTECTED_USERS_URL} className="sidebar-link"><UserPlus size={18} /><span>Protected users</span></a>
           </nav>
           <p className="sidebar-footnote">A small public starting point for the @eco ecosystem.</p>
@@ -181,10 +180,7 @@ function AboutPage() {
           <article className="feature-card"><span className="feature-icon">🤖</span><h3>AI &amp; web</h3><p>Python, TypeScript, and web apps that connect the ECO experience.</p></article>
         </div>
       </section>
-      <section className="content-section source-section">
-        <div><span className="eyebrow">THE SOURCE</span><h2>Built in the open.</h2><p>Find the main project, its code, and current work in the original repository.</p></div>
-        <a className="secondary-button" href={SOURCE_URL} target="_blank" rel="noreferrer"><Github size={17} /> eco-government-workflow-engine <ArrowUpRight size={15} /></a>
-      </section>
+      
     </main>
   );
 }
