@@ -92,6 +92,13 @@ Review the project configuration and documentation for the required runtime, dep
 
 ---
 
+## Language Metrics
+
+<!-- language-metrics:start -->
+Generated during the build.
+<!-- language-metrics:end -->
+
+---
 ## Contributing
 
 Contributions are welcome when they improve correctness, usability, maintainability, documentation, security, or interoperability.
