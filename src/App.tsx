@@ -57,16 +57,15 @@ function EcoHeader({
         <button className="icon-button toggle-button" type="button" onClick={onToggleLeft} aria-label="Toggle navigation" aria-expanded={leftOpen} title="Toggle navigation (Ctrl+B)">
           {leftOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
         </button>
-        <a className="header-link github-link repositories-link" href={REPOSITORIES_URL} target="_blank" rel="noreferrer" aria-label="View repositories for simoouahbiGHALINOA"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">simoouahbiGHALINOA</span></a>
+        <a className="header-link github-link repositories-link" href={import.meta.env.BASE_URL} aria-label="Go to site homepage"><ThemeModeIcon className="header-logo-icon" /><span className="repository-label">simoouahbiGHALINOA</span></a>
         <nav className="header-nav" aria-label="Main navigation">
-          <a href="/">Home</a>
           <a href="/about.html">About</a>
           <a href="/timeline.html">Timeline</a>
         </nav>
       </div>
       <div className="header-side header-side-right">
         <a className="header-link github-link repositories-link" href={SOURCE_URL} target="_blank" rel="noreferrer" aria-label="View repositories for simoouahbiGHALINOA"><Github size={16} /><span className="repository-label">GitHub REPO</span></a>
-        <a className="header-link github-link ecosystem-source-link" href="https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem repository"><ThemeModeIcon className="header-logo-icon" /><span className="ecosystem-label">ECO repo</span></a>
+        <a className="header-link github-link ecosystem-source-link" href="https://0661619230.com/" target="_blank" rel="noreferrer" aria-label="Open the ECO ecosystem website"><ThemeModeIcon className="header-logo-icon" /><span className="ecosystem-label">ECO website</span></a>
         <a className="icon-button toggle-button" href={PROTECTED_USERS_URL} aria-label="Sign in with GitHub" title="Sign in with GitHub"><UserPlus size={19} /></a>
         <button className="icon-button toggle-button right-toggle" type="button" onClick={onToggleRight} aria-label="Toggle right sidebar" aria-expanded={rightOpen} title="Toggle right sidebar (Ctrl+M)">
           {rightOpen ? <PanelRightClose size={19} /> : <PanelRightOpen size={19} />}
@@ -328,7 +327,11 @@ export default function App() {
           onToggleLeft={() => toggleSidebar('left')}
           onToggleRight={() => toggleSidebar('right')}
         />
-        <div className="main-container">
+        <div className="main-container" onClick={(event) => {
+          if (!(event.target instanceof Element) || !event.target.closest('.page-main')) return;
+          setLeftOpen(false);
+          setRightOpen(false);
+        }}>
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
           {isProtectedUsers ? <ProtectedUsersPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
           <EcoRightSidebar
